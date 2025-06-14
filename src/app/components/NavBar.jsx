@@ -45,14 +45,16 @@ export default function Navbar() {
 
       <div className="relative container mx-auto px-4 py-3">
         <div className="flex justify-between items-center">
+          
           <div className="flex items-center w-40"> 
             <img 
               src="/logo.png" 
               alt="Team Techno Logo" 
-              className="w-25 h-auto object-contain"
+              className="w-full h-auto object-contain"
             />
           </div>
 
+          
           <div className="hidden xl:flex items-center justify-center absolute left-1/2 transform -translate-x-1/2">
             <div className="flex space-x-1">
               {navItems.map((item) => {
@@ -78,6 +80,7 @@ export default function Navbar() {
             </div>
           </div>
 
+          
           <div className="w-40 flex justify-end"> 
             <button
               className="xl:hidden w-10 h-10 flex items-center justify-center text-white hover:text-red-500 transition-colors duration-300 rounded-full hover:bg-zinc-800/50"
@@ -97,6 +100,7 @@ export default function Navbar() {
           </div>
         </div>
 
+        
         <div className={`xl:hidden overflow-hidden transition-all duration-300 ease-in-out ${
           isMenuOpen ? 'max-h-96 opacity-100 pt-3 pb-2' : 'max-h-0 opacity-0 pt-0 pb-0'
         }`}>
