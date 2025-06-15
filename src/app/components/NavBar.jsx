@@ -40,23 +40,21 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="relative bg-black/95 backdrop-blur-sm border-b border-zinc-800/50 sticky top-0 z-50">
+    <nav className="relative bg-black/95 backdrop-blur-sm border-b border-zinc-800/50 sticky top-0 z-50 w-full">
       <div className="absolute inset-0 bg-gradient-to-r from-black via-zinc-900/50 to-black opacity-50"></div>
 
-      <div className="relative container mx-auto px-4 py-3">
+      <div className="relative max-w-8xl mx-auto px-6 py-3 w-full">
         <div className="flex justify-between items-center">
-          
-          <div className="flex items-center w-40"> 
+          <div className="flex-shrink-0"> 
             <img 
               src="/logo.png" 
               alt="Team Techno Logo" 
-              className="w-full h-auto object-contain"
+              className="h-20 w-auto" 
             />
           </div>
 
-          
-          <div className="hidden xl:flex items-center justify-center absolute left-1/2 transform -translate-x-1/2">
-            <div className="flex space-x-1">
+          <div className="hidden xl:flex items-center justify-center flex-1">
+            <div className="flex space-x-2">
               {navItems.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -64,7 +62,7 @@ export default function Navbar() {
                     key={item.id}
                     href={`#${item.id}`}
                     onClick={() => handleNavClick(item.id)}
-                    className="relative px-3 py-2 text-white/90 hover:text-white font-medium text-sm uppercase tracking-wider transition-all duration-300 group"
+                    className="relative px-4 py-2 text-white/90 hover:text-white font-medium text-sm uppercase tracking-wider transition-all duration-300 group"
                   >
                     {item.name}
                     <div className={`absolute bottom-0 left-0 h-0.5 bg-red-500 transition-all duration-300 ${
@@ -80,10 +78,9 @@ export default function Navbar() {
             </div>
           </div>
 
-          
-          <div className="w-40 flex justify-end"> 
+          <div className="flex xl:hidden">
             <button
-              className="xl:hidden w-10 h-10 flex items-center justify-center text-white hover:text-red-500 transition-colors duration-300 rounded-full hover:bg-zinc-800/50"
+              className="w-10 h-10 flex items-center justify-center text-white hover:text-red-500 transition-colors duration-300 rounded-full hover:bg-zinc-800/50"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -100,7 +97,6 @@ export default function Navbar() {
           </div>
         </div>
 
-        
         <div className={`xl:hidden overflow-hidden transition-all duration-300 ease-in-out ${
           isMenuOpen ? 'max-h-96 opacity-100 pt-3 pb-2' : 'max-h-0 opacity-0 pt-0 pb-0'
         }`}>
