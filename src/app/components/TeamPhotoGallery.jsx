@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
+import axios from 'axios';
 import { createPortal } from 'react-dom';
 
 export default function TeamPhotoGallery() {
@@ -13,18 +14,24 @@ export default function TeamPhotoGallery() {
     return () => setMounted(false);
   }, []);
   
-  const teamPhotos = [
-    { id: 1, image: "/team-photos/1.jpg" }, 
-    { id: 2, image: "/team-photos/2.jpg" },
-    { id: 3, image: "/team-photos/3.jpg" },
-    { id: 4, image: "/team-photos/8.jpg" },
-    { id: 5, image: "/team-photos/5.jpg" },
-    { id: 6, image: "/team-photos/10.jpg" },
-    { id: 7, image: "/team-photos/7.jpg" },
-    { id: 8, image: "/team-photos/4.jpg" },
-    { id: 9, image: "/team-photos/9.jpg" },
-    { id: 10, image: "/team-photos/6.jpg" },
-  ];
+  const [photos, setPhotos] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const fetchPhotos = async () => {
+    try {
+      setLoading(true);
+      const res = await axios.get('/api/gallery');
+      setPhotos(res.data.map(img => ({ id: img._id, image: img.imageUrl, title: img.title })));
+    } catch (e) {
+      console.error('Gallery fetch error:', e);
+      setError('Failed to load gallery');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => { fetchPhotos(); }, []);
 
   const openModal = (id) => {
     setActivePhoto(id);
@@ -55,7 +62,7 @@ export default function TeamPhotoGallery() {
           onClick={closeModal}
         >
           <div 
-            className="relative w-full max-w-5xl max-h-[90vh] bg-gradient-to-b from-gray-900 to-black rounded-md border border-red-500/30 shadow-2xl shadow-red-500/30 overflow-hidden animate-scaleIn"
+            className="relative w-full max-w-5xl max-h-[90vh] bg-linear-to-b from-gray-900 to-black rounded-md border border-red-500/30 shadow-2xl shadow-red-500/30 overflow-hidden animate-scaleIn"
             onClick={(e) => e.stopPropagation()}
           >
             <button 
@@ -81,7 +88,7 @@ export default function TeamPhotoGallery() {
             <div className="w-full">
               <div className="relative w-full">
                 <Image
-                  src={teamPhotos.find(p => p.id === activePhoto).image}
+                  src={photos.find(p => p.id === activePhoto)?.image || ''}
                   alt="Team photo"
                   width={1200}
                   height={800}
@@ -102,21 +109,37 @@ export default function TeamPhotoGallery() {
         <div className="absolute top-0 left-1/4 w-2/5 h-2/5 bg-red-800/8 blur-[150px] rounded-full"></div>
         <div className="absolute bottom-0 right-1/4 w-1/3 h-1/3 bg-rose-900/8 blur-[150px] rounded-full"></div>
         <div className="absolute inset-0 bg-[url('/grid-pattern.png')] bg-repeat opacity-[0.02]"></div>
-        <div className="absolute inset-0 bg-gradient-to-br from-red-600/2 via-transparent to-rose-600/2"></div>
+        <div className="absolute inset-0 bg-linear-to-br from-red-600/2 via-transparent to-rose-600/2"></div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4 text-white tracking-tight">
-            Team <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-600">Gallery</span>
-          </h2>
+           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4">
+              Team <span className="text-red-600">Gallery</span>
+            </h1>
           <div className="flex justify-center mt-4">
-            <div className="w-28 h-1.5 bg-gradient-to-r from-red-500 to-red-700 rounded-full"></div>
+            <div className="w-28 h-1.5 bg-linear-to-r from-red-500 to-red-700 rounded-full"></div>
           </div>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-          {teamPhotos.map((photo) => (
+          {loading && (
+            <div className="col-span-full flex justify-center py-10">
+              <svg className="animate-spin h-10 w-10 text-red-600" viewBox="0 0 24 24" fill="none">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+              </svg>
+            </div>
+          )}
+          {error && !loading && (
+            <div className="col-span-full text-center text-red-400 bg-red-900/20 border border-red-700/40 rounded-md py-6">
+              {error}
+            </div>
+          )}
+          {!loading && !error && photos.length === 0 && (
+            <div className="col-span-full text-center text-gray-500 italic py-6">No gallery images yet.</div>
+          )}
+          {!loading && !error && photos.map((photo) => (
             <div 
               key={photo.id} 
               className="relative group overflow-hidden rounded-lg cursor-pointer shadow-lg transform transition-all duration-300 hover:scale-[1.02] hover:shadow-red-500/20 hover:shadow-xl"
@@ -131,7 +154,8 @@ export default function TeamPhotoGallery() {
                   placeholder="blur"
                   blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                {photo.title && <div className="absolute bottom-0 left-0 right-0 bg-black/50 text-[10px] sm:text-xs px-1.5 py-1 truncate">{photo.title}</div>}
               </div>
             </div>
           ))}

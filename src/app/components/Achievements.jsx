@@ -3,41 +3,42 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, useAnimation, useInView } from 'framer-motion';
 import { FaTrophy, FaMedal, FaAward, FaRobot } from 'react-icons/fa';
-
 const achievements = [
   {
-    year: '2024',
-    competition: 'World Robotics Championship',
-    achievement: 'Finalist',
-    description: 'Reached the finals with our autonomous navigation system setting a new record in the obstacle course.',
+    year: 'Since 2018',
+    competition: 'National Electronics Olympiad',
+    achievement: '1st Place',
+    description: 'Secured first place in the Line Follower Robot competition in the obstacle with our autonomous navigation system.',
     icon: <FaRobot />,
     color: 'from-red-600 to-orange-500'
   },
   {
     year: '2023',
-    competition: 'National Robotics League',
+    competition: 'Youth Robo Tech', //YRT  
     achievement: '1st Place',
-    description: 'Won first place in the advanced robotics category with our innovative AI-driven robot design.',
+    description: 'Won the Robo Futsal challenge by engineering a fast, agile robot capable of precise ball handling and strategic gameplay.',
     icon: <FaTrophy />,
     color: 'from-amber-500 to-yellow-400'
   },
   {
     year: '2022',
-    competition: 'Tech Innovation Summit',
-    achievement: 'Best Engineering Award',
-    description: 'Recognized for outstanding mechanical design and system integration.',
+    competition: 'Kalam Robo Tech', //KRT KALAM ROBO TECH
+    achievement: '1st Place',
+    description: 'Took first place in the RC Off-Road competition with our rugged, high-torque vehicle and challenging obstacles.',
     icon: <FaAward />,
     color: 'from-blue-600 to-indigo-500'
   },
   {
-    year: '2021',
-    competition: 'International Robot Olympics',
-    achievement: 'Silver Medal',
-    description: 'Second place overall with gold medal performance in the precision assembly challenge.',
+    year: '2023',
+    competition: 'GIS',  //GIS  
+    achievement: '1st Place',
+    description: 'Earned a gold medal in the Indoor Obstacle RC challenge by building a precision-controlled robot.',
     icon: <FaMedal />,
     color: 'from-gray-400 to-gray-300'
   }
 ];
+
+
 
 const AchievementCard = ({ achievement, index }) => {
   const cardRef = useRef(null);
@@ -105,13 +106,13 @@ const AchievementCard = ({ achievement, index }) => {
           variants={iconVariants}
           className="absolute left-1/2 transform -translate-x-1/2 -translate-y-4 z-10"
         >
-          <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${achievement.color} shadow-lg 
+          <div className={`w-12 h-12 rounded-full bg-linear-to-br ${achievement.color} shadow-lg 
             flex items-center justify-center text-white text-xl
             border-4 border-[#060608] relative`}>
             {achievement.icon}
             
             <span className="absolute top-0 left-0 w-full h-full rounded-full 
-              bg-gradient-to-br animate-ping opacity-20 duration-1000"></span>
+              bg-linear-to-br animate-ping opacity-20 duration-1000"></span>
           </div>
         </motion.div>
         
@@ -121,13 +122,13 @@ const AchievementCard = ({ achievement, index }) => {
           variants={cardVariants}
           className={`flex-1 p-8 ${isEven ? 'md:order-first' : ''}`}
         >
-          <div className={`bg-gradient-to-b from-zinc-900/80 to-zinc-950/80 rounded-xl shadow-2xl 
+          <div className={`bg-linear-to-b from-zinc-900/80 to-zinc-950/80 rounded-xl shadow-2xl 
             p-6 md:p-8 border border-zinc-800/50 transform transition-all duration-500 
             backdrop-blur-sm hover:border-red-500 group
             ${isEven ? 'md:mr-10' : 'md:ml-10'}`}
             >
             
-            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b 
+            <div className="absolute top-0 left-0 w-full h-full bg-linear-to-b 
               from-red-600/5 to-transparent opacity-0 group-hover:opacity-100 
               transition-opacity duration-700 rounded-xl pointer-events-none"></div>
             
@@ -136,7 +137,7 @@ const AchievementCard = ({ achievement, index }) => {
                 <div className="bg-red-600 h-8 w-1 mr-3 rounded-full"></div>
                 <span className="text-red-500 font-bold text-2xl">{achievement.year}</span>
               </div>
-              <span className="bg-gradient-to-r from-red-600/30 to-red-500/30 
+              <span className="bg-linear-to-r from-red-600/30 to-red-500/30 
                 text-red-400 text-sm font-semibold px-4 py-1.5 rounded-full 
                 border border-red-500/20 shadow-inner">
                 {achievement.achievement}
@@ -154,7 +155,7 @@ const AchievementCard = ({ achievement, index }) => {
       </div>
 
       <div className="md:hidden relative px-4">
-        <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-red-600/80 via-red-600/50 to-red-600/20"></div>
+        <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-linear-to-b from-red-600/80 via-red-600/50 to-red-600/20"></div>
         
         <motion.div 
           initial="hidden"
@@ -162,7 +163,7 @@ const AchievementCard = ({ achievement, index }) => {
           variants={iconVariants}
           className="absolute left-4 transform -translate-x-1/2 z-10"
         >
-          <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br ${achievement.color} shadow-lg 
+          <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-linear-to-br ${achievement.color} shadow-lg 
             flex items-center justify-center text-white text-sm sm:text-lg
             border-3 border-[#060608] relative`}>
             {achievement.icon}
@@ -175,7 +176,7 @@ const AchievementCard = ({ achievement, index }) => {
           variants={mobileCardVariants}
           className="ml-5 pl-2" 
         >
-          <div className="bg-gradient-to-b from-zinc-900/80 to-zinc-950/80 rounded-xl shadow-2xl 
+          <div className="bg-linear-to-b from-zinc-900/80 to-zinc-950/80 rounded-xl shadow-2xl 
             p-4 sm:p-5 border border-zinc-800/50 transform transition-all duration-500 
             backdrop-blur-sm hover:border-red-500 group">
             
@@ -184,7 +185,7 @@ const AchievementCard = ({ achievement, index }) => {
                 <div className="bg-red-600 h-6 w-1 mr-2 rounded-full"></div>
                 <span className="text-red-500 font-bold text-lg sm:text-xl">{achievement.year}</span>
               </div>
-              <span className="bg-gradient-to-r from-red-600/30 to-red-500/30 
+              <span className="bg-linear-to-r from-red-600/30 to-red-500/30 
                 text-red-400 text-xs sm:text-sm font-semibold px-3 py-1 rounded-full 
                 border border-red-500/20 shadow-inner inline-block w-fit">
                 {achievement.achievement}
@@ -216,7 +217,7 @@ export default function Achievements() {
   }, [isInView, controls]);
 
   return (
-    <section className="py-12 sm:py-16 md:py-20 bg-[#060608] relative overflow-hidden" id="achievements">
+    <section className="pb-12 pt-0 sm:py-16 md:py-20 bg-[#060608] relative overflow-hidden" id="achievements">
       <div className="absolute inset-0 z-0">
         <div className="absolute top-0 right-0 w-2/5 h-2/5 bg-red-800/6 blur-[180px] rounded-full"></div>
         <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-rose-900/6 blur-[150px] rounded-full"></div>
@@ -224,8 +225,8 @@ export default function Achievements() {
         
         <div className="absolute inset-0 bg-[url('/grid-pattern.png')] bg-repeat opacity-[0.015]"></div>
         
-        <div className="absolute inset-0 bg-gradient-to-b from-[#060608] via-transparent to-transparent"></div>
-        <div className="absolute inset-0 bg-gradient-to-br from-red-600/1.5 via-transparent to-rose-600/1.5"></div>
+        <div className="absolute inset-0 bg-linear-to-b from-[#060608] via-transparent to-transparent"></div>
+        <div className="absolute inset-0 bg-linear-to-br from-red-600/1.5 via-transparent to-rose-600/1.5"></div>
       </div>
 
       <div className="absolute top-0 left-0 w-full h-full z-0">
@@ -261,7 +262,7 @@ export default function Achievements() {
             initial={{ height: 0 }}
             animate={isInView ? { height: "100%" } : { height: 0 }}
             transition={{ duration: 2, ease: "easeInOut" }}
-            className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-1 bg-gradient-to-b from-red-600 via-red-600/70 to-red-600/30"
+            className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-1 bg-linear-to-b from-red-600 via-red-600/70 to-red-600/30"
           ></motion.div>
           
           <div className="relative">

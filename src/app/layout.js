@@ -1,4 +1,5 @@
 import { Inter } from 'next/font/google';
+import { Analytics } from "@vercel/analytics/react"; // ✅ use react version
 import './globals.css';
 
 import NavbarFooterWrapper from './NavbarFooterWrapper';
@@ -17,6 +18,7 @@ export default function RootLayout({ children }) {
         <NavbarFooterWrapper>
           {children}
         </NavbarFooterWrapper>
+        <Analytics />
       </body>
     </html>
   );

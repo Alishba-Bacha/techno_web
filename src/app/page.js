@@ -7,6 +7,8 @@ import Achievements from './components/Achievements';
 import Image from 'next/image';
 import AboutUs from './components/AboutUs';
 import TeamPhotoGallery from './components/TeamPhotoGallery';
+import Documentation from './components/Documentation';
+import Sponsorship from './components/Sponsorship';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -20,7 +22,7 @@ export default function Home() {
       
       <AboutUs/>
       
-      <section className="py-20 bg-[#060608] relative overflow-hidden" id="expertise">
+      {/* <section className="py- bg-[#060608] relative overflow-hidden" id="expertise">
         <div className="absolute inset-0 z-0">
           <div className="absolute top-0 left-0 w-2/5 h-2/5 bg-red-800/8 blur-[180px] rounded-full"></div>
           <div className="absolute bottom-0 right-0 w-1/3 h-1/3 bg-rose-900/8 blur-[150px] rounded-full"></div>
@@ -52,13 +54,17 @@ export default function Home() {
             />
           </div>
         </div>
-      </section>
+      </section> */}
       
       <Achievements />
       <TeamMemberCard/>
-<TeamPhotoGallery/>
+      <TeamPhotoGallery/>
       
-      <section className="py-20 bg-[#060608] relative overflow-hidden" id="contact">
+      <Documentation />
+      
+      <Sponsorship />
+      
+      <section className="py-20 pt-2 bg-[#060608] relative overflow-hidden" id="contact">
         <div className="absolute inset-0 z-0">
           <div className="absolute top-0 right-0 w-2/5 h-2/5 bg-red-800/4 blur-[180px] rounded-full"></div>
           <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-rose-900/4 blur-[150px] rounded-full"></div>
@@ -77,7 +83,7 @@ export default function Home() {
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
+            <div className="text-center mb-2">
               <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white tracking-tight">
                 Get In <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-600">Touch</span>
               </h2>

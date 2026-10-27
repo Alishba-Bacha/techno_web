@@ -29,6 +29,13 @@ export default function AdminDashboard() {
   const [isEditMode, setIsEditMode] = useState(false);
   const [editingMemberId, setEditingMemberId] = useState(null);
   
+  const [galleryImages, setGalleryImages] = useState([]);
+  const [galleryLoading, setGalleryLoading] = useState(false);
+  const [galleryUploading, setGalleryUploading] = useState(false);
+  const [gallerySelectedFile, setGallerySelectedFile] = useState(null);
+  const [galleryPreview, setGalleryPreview] = useState(null);
+  const [galleryTitle, setGalleryTitle] = useState('');
+  
   const router = useRouter();
   
   useEffect(() => {
@@ -37,6 +44,7 @@ export default function AdminDashboard() {
       router.push('/admin/login');
     } else {
       fetchMembers();
+      fetchGallery();
     }
   }, []);
   
@@ -56,6 +64,19 @@ export default function AdminDashboard() {
       setLoading(false);
       toast.error('Failed to load members');
       console.error('Error fetching members:', err);
+    }
+  };
+  
+  const fetchGallery = async () => {
+    try {
+      setGalleryLoading(true);
+      const res = await axios.get('/api/gallery');
+      setGalleryImages(res.data);
+    } catch (e) {
+      console.error('Error fetching gallery:', e);
+      toast.error('Failed to load gallery');
+    } finally {
+      setGalleryLoading(false);
     }
   };
   
@@ -88,6 +109,18 @@ export default function AdminDashboard() {
         setImagePreview(reader.result);
       };
       reader.readAsDataURL(file);
+    }
+  };
+  
+  const handleGalleryFileChange = (e) => {
+    if (e.target.files?.[0]) {
+      const file = e.target.files[0];
+      if (file.size > 8 * 1024 * 1024) { toast.error('Image > 8MB not allowed'); return; }
+      if (!file.type.startsWith('image/')) { toast.error('Select an image file'); return; }
+      setGallerySelectedFile(file);
+      const r = new FileReader();
+      r.onloadend = () => setGalleryPreview(r.result);
+      r.readAsDataURL(file);
     }
   };
   
@@ -144,6 +177,27 @@ export default function AdminDashboard() {
         toast.error(`Failed to upload image: ${error.message}`);
       }
       return null;
+    }
+  };
+  
+  const uploadGalleryImage = async () => {
+    if (!gallerySelectedFile) return null;
+    const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+    const preset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || 'team_members';
+    if (!cloudName) { toast.error('Cloudinary not configured'); return null; }
+    const fd = new FormData();
+    fd.append('file', gallerySelectedFile);
+    fd.append('upload_preset', preset);
+    setGalleryUploading(true);
+    try {
+      const res = await axios.post(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+      return res.data.secure_url;
+    } catch (err) {
+      console.error('Gallery upload error:', err);
+      toast.error('Upload failed');
+      return null;
+    } finally {
+      setGalleryUploading(false);
     }
   };
   
@@ -219,6 +273,23 @@ export default function AdminDashboard() {
     }
   };
   
+  const handleAddGalleryImage = async (e) => {
+    e.preventDefault();
+    if (!gallerySelectedFile) { toast.error('Select an image'); return; }
+    const loadingT = toast.loading('Uploading photo...');
+    try {
+      const url = await uploadGalleryImage();
+      if (!url) { toast.dismiss(loadingT); return; }
+      await axios.post('/api/gallery', { imageUrl: url, title: galleryTitle });
+      toast.success('Photo added', { id: loadingT });
+      setGallerySelectedFile(null); setGalleryPreview(null); setGalleryTitle('');
+      fetchGallery();
+    } catch (err) {
+      console.error(err);
+      toast.error('Failed to save photo', { id: loadingT });
+    }
+  };
+  
   const handleDelete = async (memberId) => {
     if (window.confirm('Are you sure you want to delete this member?')) {
       const loadingToast = toast.loading('Deleting member...');
@@ -234,6 +305,19 @@ export default function AdminDashboard() {
           { id: loadingToast }
         );
       }
+    }
+  };
+  
+  const handleDeleteGalleryImage = async (id) => {
+    if (!confirm('Delete this photo?')) return;
+    const t = toast.loading('Deleting photo...');
+    try {
+      await axios.delete(`/api/gallery/${id}`);
+      setGalleryImages(galleryImages.filter(g => g._id !== id));
+      toast.success('Photo deleted', { id: t });
+    } catch (e) {
+      console.error(e);
+      toast.error('Delete failed', { id: t });
     }
   };
   
@@ -670,6 +754,61 @@ export default function AdminDashboard() {
                 )}
               </div>
             </div>
+          </div>
+        </div>
+        
+        {/* GALLERY MANAGEMENT SECTION */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 -mt-6">
+          <div className="mt-14 bg-zinc-900 shadow-lg rounded-lg p-6 border border-zinc-800">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-xl font-semibold text-red-500">Gallery Management</h2>
+              <button onClick={() => { fetchGallery(); toast.success('Gallery refreshed'); }} className="px-4 py-2 bg-zinc-800 rounded-md hover:bg-zinc-700">Refresh</button>
+            </div>
+            <form onSubmit={handleAddGalleryImage} className="mb-8">
+              <div className="grid md:grid-cols-4 gap-4 items-end">
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-medium text-gray-300 mb-1">Title (optional)</label>
+                  <input value={galleryTitle} onChange={e=>setGalleryTitle(e.target.value)} placeholder="e.g. Competition Day" className="w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-md focus:outline-none focus:ring-2 focus:ring-red-600" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-1">Photo *</label>
+                  <div className="border-2 border-dashed border-zinc-700 rounded-lg p-3 text-center cursor-pointer">
+                    <input id="galleryFile" type="file" accept="image/*" onChange={handleGalleryFileChange} className="hidden" />
+                    <label htmlFor="galleryFile" className="block text-sm text-zinc-400">
+                      {galleryPreview ? 'Change Image' : 'Select Image'}
+                    </label>
+                    {galleryPreview && <img src={galleryPreview} alt="preview" className="mt-2 h-16 w-16 object-cover rounded" />}
+                  </div>
+                </div>
+                <div>
+                  <button type="submit" disabled={galleryUploading} className={`w-full py-2 px-4 rounded-md bg-red-600 hover:bg-red-700 disabled:opacity-50`}>{galleryUploading ? 'Uploading...' : 'Add Photo'}</button>
+                </div>
+              </div>
+            </form>
+
+            {galleryLoading ? (
+              <div className="flex justify-center p-8">
+                <svg className="animate-spin h-8 w-8 text-red-600" viewBox="0 0 24 24" fill="none"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" /></svg>
+              </div>
+            ) : (
+              <div>
+                {galleryImages.length === 0 ? (
+                  <p className="text-gray-500">No gallery images yet.</p>
+                ) : (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    {galleryImages.map(img => (
+                      <div key={img._id} className="relative group border border-zinc-800 rounded-lg overflow-hidden bg-black">
+                        <img src={img.imageUrl} alt={img.title || 'Team photo'} className="w-full h-32 object-cover" />
+                        {img.title && <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-xs px-2 py-1 truncate">{img.title}</div>}
+                        <button onClick={() => handleDeleteGalleryImage(img._id)} className="absolute top-1 right-1 bg-red-600/80 hover:bg-red-700 text-white rounded p-1 opacity-0 group-hover:opacity-100 transition-opacity" title="Delete">
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>

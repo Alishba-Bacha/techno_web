@@ -9,7 +9,7 @@ export default function TestimonialCard({ quote, author, company }) {
       <p className="text-lg mb-6 relative z-10">{quote}</p>
       
       <div className="flex items-center">
-        <div className="w-12 h-12 rounded-full bg-gradient-to-r from-red-600 to-red-800 flex items-center justify-center text-xl font-bold">
+        <div className="w-12 h-12 rounded-full bg-linear-to-r from-red-600 to-red-800 flex items-center justify-center text-xl font-bold">
           {author.charAt(0)}
         </div>
         <div className="ml-4">

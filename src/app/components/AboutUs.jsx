@@ -20,8 +20,8 @@ export default function AboutUs() {
         
         <div className="absolute inset-0 bg-[url('/grid-pattern.png')] bg-repeat opacity-[0.02]"></div>
         
-        <div className="absolute inset-0 bg-gradient-to-b from-[#060608] via-transparent to-transparent"></div>
-        <div className="absolute inset-0 bg-gradient-to-br from-red-600/3 via-transparent to-rose-600/3"></div>
+        <div className="absolute inset-0 bg-linear-to-b from-[#060608] via-transparent to-transparent"></div>
+        <div className="absolute inset-0 bg-linear-to-br from-red-600/3 via-transparent to-rose-600/3"></div>
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -34,20 +34,20 @@ export default function AboutUs() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             viewport={{ once: true, margin: "-100px" }}
           >
-            <div className="inline-block mb-4 sm:mb-6 px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-red-700/10 to-rose-600/10 border border-red-700/20 backdrop-blur-sm">
+            <div className="inline-block mb-4 sm:mb-6 px-3 sm:px-4 py-1.5 rounded-full bg-linear-to-r from-red-700/10 to-rose-600/10 border border-red-700/20 backdrop-blur-sm">
               <span className="text-red-400 text-xs sm:text-sm font-medium">Our Story</span>
             </div>
 
             <h2 className="font-montserrat text-3xl sm:text-4xl lg:text-5xl font-black mb-6 sm:mb-8 text-white tracking-tight leading-tight">
               Meet{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-red-500 to-red-700">
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-red-600 via-red-500 to-red-700">
                 Team Techno
               </span>
             </h2>
             
             <div className="space-y-4 sm:space-y-6 mb-8 sm:mb-10">
               <p className="text-base sm:text-lg text-gray-300/90 leading-relaxed">
-                We are a passionate group of engineers, programmers, and designers who came together in 2018 
+                We are a passionate group of engineers, programmers, and designers who came together in 2015
                 with a shared vision: to push the boundaries of robotics innovation and inspire the next 
                 generation of tech enthusiasts.
               </p>
@@ -64,10 +64,10 @@ export default function AboutUs() {
 
             <div className="flex flex-wrap justify-center lg:justify-start gap-3 sm:gap-4">
               {[
-                { value: "2018", label: "Founded" },
-                { value: "15", label: "Team Members" },
+                { value: "2015", label: "Founded" },
+                { value: "50", label: "Team Members" },
                 { value: "50+", label: "Projects Built" },
-                { value: "6", label: "Years Strong" }
+                { value: "10", label: "Years Strong" }
               ].map((stat, index) => (
                 <motion.div 
                   key={index}
@@ -75,7 +75,7 @@ export default function AboutUs() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
                   viewport={{ once: true }}
-                  className="text-center px-3 sm:px-4 py-3 sm:py-4 bg-white/[0.03] border border-white/10 rounded-xl backdrop-blur-sm hover:border-red-500/30 hover:bg-gradient-to-b hover:from-red-500/5 hover:to-transparent transition-all duration-300 flex-shrink-0"
+                  className="text-center px-3 sm:px-4 py-3 sm:py-4 bg-white/3 border border-white/10 rounded-xl backdrop-blur-sm hover:border-red-500/30 hover:bg-linear-to-b hover:from-red-500/5 hover:to-transparent transition-all duration-300 shrink-0"
                 >
                   <div className="flex flex-col">
                     <span className="text-lg sm:text-xl font-bold text-white">{stat.value}</span>
@@ -95,9 +95,9 @@ export default function AboutUs() {
             viewport={{ once: true, margin: "-100px" }}
           >
             <div className="relative w-full max-w-lg mx-auto lg:max-w-none">
-              <div className="absolute -inset-4 sm:-inset-6 rounded-2xl bg-gradient-to-br from-red-600/10 via-rose-500/10 to-purple-500/5 blur-xl sm:blur-2xl"></div>
+              <div className="absolute -inset-4 sm:-inset-6 rounded-2xl bg-linear-to-br from-red-600/10 via-rose-500/10 to-purple-500/5 blur-xl sm:blur-2xl"></div>
               
-              <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-gradient-to-br from-red-600/10 to-rose-600/8 backdrop-blur-sm border border-white/10 group">
+              <div className="relative aspect-4/3 w-full rounded-2xl overflow-hidden bg-linear-to-br from-red-600/10 to-rose-600/8 backdrop-blur-sm border border-white/10 group">
                 <div className="absolute inset-0 bg-[url('/grid-pattern.png')] bg-cover opacity-[0.03]"></div>
                 
                 <div className="absolute inset-0 rounded-2xl border border-red-500/20 group-hover:border-red-500/40 transition-colors duration-500"></div>
